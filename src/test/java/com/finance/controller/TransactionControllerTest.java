@@ -35,6 +35,7 @@ class TransactionControllerTest {
         controller = new TransactionController(transactionService);
     }
 
+    // Zwraca listę aktywnych transakcji, gdy nie podano kategorii
     @Test
     void shouldReturnAllActiveTransactionsWhenNoCategoryProvided() {
         Transaction tx = Transaction.builder()
@@ -56,6 +57,7 @@ class TransactionControllerTest {
         verifyNoMoreInteractions(transactionService);
     }
 
+    // Filtruje transakcje po podanej kategorii
     @Test
     void shouldFilterByCategoryWhenCategoryIsPresent() {
         Transaction tx = Transaction.builder()
@@ -77,6 +79,7 @@ class TransactionControllerTest {
         verifyNoMoreInteractions(transactionService);
     }
 
+    // Zwraca 200 OK i transakcję, gdy rekord istnieje
     @Test
     void shouldReturnOkWhenTransactionExists() {
         Transaction tx = Transaction.builder()
@@ -97,6 +100,7 @@ class TransactionControllerTest {
         assertEquals(5L, response.getBody().getId());
     }
 
+    // Zwraca 404 Not Found, gdy transakcja nie istnieje
     @Test
     void shouldReturnNotFoundWhenTransactionDoesNotExist() {
         when(transactionService.getTransaction(999L)).thenReturn(Optional.empty());
@@ -106,6 +110,7 @@ class TransactionControllerTest {
         assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
     }
 
+    // Tworzy transakcję i zwraca status 201 Created
     @Test
     void shouldCreateTransactionWithCreatedStatus() {
         Transaction input = Transaction.builder()
@@ -134,6 +139,7 @@ class TransactionControllerTest {
         assertEquals(10L, response.getBody().getId());
     }
 
+    // Zwraca mapę z sumą aktywnych transakcji
     @Test
     void shouldReturnActiveAmountSumMap() {
         when(transactionService.getActiveAmountSum()).thenReturn(382.5);
@@ -145,6 +151,7 @@ class TransactionControllerTest {
         verify(transactionService).getActiveAmountSum();
     }
 
+    // Trwale usuwa transakcję i zwraca 204 No Content
     @Test
     void shouldReturnNoContentWhenPermanentDeleteSucceeds() {
         when(transactionService.deleteTransaction(3L)).thenReturn(true);
