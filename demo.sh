@@ -112,7 +112,7 @@ resp="$(curl -s -w "\n%{http_code}" -X POST "${APP_URL}/accounts" \
     -H "Content-Type: application/json" \
     -d '{"accountNumber":"PL999888777","ownerName":"Piotr Wiśniewski","balance":3200.0,"currency":"EUR"}')"
 code="$(printf '%s' "$resp" | tail -n 1)"
-body="$(printf '%s' "$resp" | head -n -1)"
+body="$(printf '%s' "$resp" | sed '$d')"
 assert_status "POST /accounts" "201" "$code"
 acc_id="$(printf '%s' "$body" | python3 -c "import sys,json; print(json.load(sys.stdin).get('id',''))" 2>/dev/null || echo "")"
 if [ -n "$acc_id" ]; then
@@ -130,7 +130,7 @@ tresp="$(curl -s -w "\n%{http_code}" -X POST "${APP_URL}/transactions" \
     -H "Content-Type: application/json" \
     -d '{"title":"Przelew","amount":120.0,"category":"Rachunki","date":"2026-04-10"}')"
 tcode="$(printf '%s' "$tresp" | tail -n 1)"
-tbody="$(printf '%s' "$tresp" | head -n -1)"
+tbody="$(printf '%s' "$tresp" | sed '$d')"
 assert_status "POST /transactions" "201" "$tcode"
 tx_id="$(printf '%s' "$tbody" | python3 -c "import sys,json; print(json.load(sys.stdin).get('id',''))" 2>/dev/null || echo "")"
 if [ -n "$tx_id" ]; then

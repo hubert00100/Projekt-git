@@ -30,7 +30,7 @@ public class Transaction {
     @Column(name = "category", nullable = false, length = 50)
     private String category;
 
-    @Column(name = "transaction_date", nullable = false)
+    @Column(name = "date", nullable = false)
     private LocalDate date;
 
     @Column(name = "active", nullable = false)
