@@ -1,7 +1,5 @@
 package com.finance;
 
-import com.finance.controller.AccountController;
-import com.finance.controller.TransactionController;
 import com.finance.dto.AccountDto;
 import com.finance.dto.CategoryBudgetDto;
 import com.finance.dto.TransactionDto;
@@ -9,18 +7,11 @@ import com.finance.model.Account;
 import com.finance.model.CategoryBudget;
 import com.finance.model.Transaction;
 import com.finance.model.UserReportConfig;
-import com.finance.service.AccountService;
 import com.finance.service.FinanceManager;
-import com.finance.service.TransactionService;
 import com.finance.service.XmlManager;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration;
-import org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.FilterType;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -28,23 +19,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-@SpringBootApplication(exclude = {
-        DataSourceAutoConfiguration.class,
-        HibernateJpaAutoConfiguration.class,
-        JpaRepositoriesAutoConfiguration.class
-})
-@ComponentScan(
-        basePackages = "com.finance",
-        excludeFilters = @ComponentScan.Filter(
-                type = FilterType.ASSIGNABLE_TYPE,
-                classes = {
-                        AccountController.class,
-                        TransactionController.class,
-                        AccountService.class,
-                        TransactionService.class
-                }
-        )
-)
+@SpringBootApplication
 public class Main implements CommandLineRunner {
 
     public static void main(String[] args) {
@@ -125,8 +100,8 @@ public class Main implements CommandLineRunner {
         System.out.println("Builder Transaction: " + transaction);
 
         Account account = Account.builder()
-                .accountNumber("PL1213767890")
-                .ownerName("Karol Nawrocki")
+                .accountNumber("PL1234567890")
+                .ownerName("Jan Kowalski")
                 .balance(5000.0)
                 .currency("PLN")
                 .build();
@@ -159,7 +134,7 @@ public class Main implements CommandLineRunner {
         txSnapshot.restoreToEntity(tx);
         System.out.println("Po rollbacku:  " + tx);
 
-        Account acc = new Account(1L, "PL111", "Karol Nawrocki", 5000.0, "PLN", true);
+        Account acc = new Account(1L, "PL111", "Jan Kowalski", 5000.0, "PLN", true);
         AccountDto accSnapshot = AccountDto.fromEntity(acc);
         acc.setBalance(0.0);
         acc.setActive(false);

@@ -16,7 +16,7 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     @Query("SELECT t FROM Transaction t WHERE t.category = :category ORDER BY t.date DESC")
     List<Transaction> findByCategory(@Param("category") String category);
 
-    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.isActive = true")
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.active = true")
     double sumActiveAmounts();
 
     // clearAutomatically czyści kontekst trwałości po zbiorczym UPDATE
