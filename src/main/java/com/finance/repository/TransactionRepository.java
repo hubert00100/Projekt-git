@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    @Query("SELECT t FROM Transaction t WHERE t.isActive = true ORDER BY t.id")
+    @Query("SELECT t FROM Transaction t WHERE t.active = true ORDER BY t.id")
     List<Transaction> findAllActive();
 
     @Query("SELECT t FROM Transaction t WHERE t.category = :category ORDER BY t.date DESC")
@@ -21,6 +21,6 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     // clearAutomatically czyści kontekst trwałości po zbiorczym UPDATE
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Transaction t SET t.isActive = false WHERE t.id = :id")
+    @Query("UPDATE Transaction t SET t.active = false WHERE t.id = :id")
     int softDeleteById(@Param("id") Long id);
 }

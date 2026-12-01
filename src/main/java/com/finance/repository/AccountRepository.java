@@ -10,7 +10,7 @@ import java.util.List;
 
 public interface AccountRepository extends JpaRepository<Account, Long> {
 
-    @Query("SELECT a FROM Account a WHERE a.isActive = true ORDER BY a.id")
+    @Query("SELECT a FROM Account a WHERE a.active = true ORDER BY a.id")
     List<Account> findAllActive();
 
     @Query("SELECT a FROM Account a WHERE LOWER(a.currency) = LOWER(:currency) ORDER BY a.id")
@@ -18,6 +18,6 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     // clearAutomatically czyści kontekst trwałości po zbiorczym UPDATE
     @Modifying(clearAutomatically = true)
-    @Query("UPDATE Account a SET a.isActive = false WHERE a.id = :id")
+    @Query("UPDATE Account a SET a.active = false WHERE a.id = :id")
     int softDeleteById(@Param("id") Long id);
 }
