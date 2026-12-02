@@ -19,7 +19,6 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
     @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t WHERE t.active = true")
     double sumActiveAmounts();
 
-    // clearAutomatically czyści kontekst trwałości po zbiorczym UPDATE
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Transaction t SET t.active = false WHERE t.id = :id")
     int softDeleteById(@Param("id") Long id);

@@ -43,7 +43,6 @@ public class TransactionService {
     @Transactional
     public Transaction createTransaction(Transaction transaction) {
         Objects.requireNonNull(transaction, "Transaction must not be null");
-        // Zerujemy id, aby JPA/baza wygenerowała nowy identyfikator
         transaction.setId(null);
         transaction.setActive(true);
         return transactionRepository.save(transaction);

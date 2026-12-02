@@ -16,7 +16,6 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
     @Query("SELECT a FROM Account a WHERE LOWER(a.currency) = LOWER(:currency) ORDER BY a.id")
     List<Account> findByCurrency(@Param("currency") String currency);
 
-    // clearAutomatically czyści kontekst trwałości po zbiorczym UPDATE
     @Modifying(clearAutomatically = true)
     @Query("UPDATE Account a SET a.active = false WHERE a.id = :id")
     int softDeleteById(@Param("id") Long id);

@@ -50,10 +50,10 @@ class TransactionIntegrationTest {
         return json.get("id").asLong();
     }
 
-    // Tworzy i pobiera transakcję end-to-end przez pełny stos aplikacji
+
     @Test
     void shouldCreateAndFetchTransactionEndToEnd() throws Exception {
-        long id = createTransaction("IT Zakupy", 100.0, "IT-Jedzenie", LocalDate.of(2026, 12, 1));
+        long id = createTransaction("Zakupy", 100.0, "Jedzenie", LocalDate.of(2026, 12, 1));
         try {
             mockMvc.perform(get("/transactions/" + id))
                     .andExpect(status().isOk())
@@ -66,7 +66,7 @@ class TransactionIntegrationTest {
         }
     }
 
-    // Filtruje zapisane transakcje po kategorii w realnym przepływie REST i bazy
+
     @Test
     void shouldFilterTransactionsByCategory() throws Exception {
         String uniqueCategory = "IT-Kat-1201";
@@ -82,7 +82,7 @@ class TransactionIntegrationTest {
         }
     }
 
-    // Sprawdza endpoint sumy aktywnych transakcji po utworzeniu rekordu
+
     @Test
     void shouldIncludeCreatedTransactionInActiveSum() throws Exception {
         String uniqueCategory = "IT-Suma-1201";
@@ -97,10 +97,10 @@ class TransactionIntegrationTest {
         }
     }
 
-    // Aktualizuje istniejącą transakcję i weryfikuje zmienione pola
+
     @Test
     void shouldUpdateExistingTransaction() throws Exception {
-        long id = createTransaction("IT Przed zmiana", 50.0, "IT-Edycja", LocalDate.of(2026, 12, 1));
+        long id = createTransaction("Przed zmiana", 50.0, "Edycja", LocalDate.of(2026, 12, 1));
         Transaction updated = Transaction.builder()
                 .title("IT Po zmianie")
                 .amount(85.0)
@@ -121,7 +121,7 @@ class TransactionIntegrationTest {
         }
     }
 
-    // Trwale usuwa transakcję i potwierdza brak zasobu (404) przy kolejnym pobraniu
+
     @Test
     void shouldDeleteTransactionPermanentlyAndReturn404OnSubsequentGet() throws Exception {
         long id = createTransaction("IT Do usuniecia", 30.0, "IT-Usun", LocalDate.of(2026, 12, 1));

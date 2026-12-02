@@ -19,7 +19,6 @@ public class CategoryBudgetDto {
     private final double maxMonthlyLimit;
     private final double currentSpent;
 
-    // Tworzy migawkę stanu na podstawie encji budżetu kategorii
     public static CategoryBudgetDto fromEntity(CategoryBudget entity) {
         Objects.requireNonNull(entity, "CategoryBudget entity must not be null");
         return CategoryBudgetDto.builder()
@@ -30,8 +29,7 @@ public class CategoryBudgetDto {
                 .build();
     }
 
-    // Przywraca zapisany stan do encji budżetu
-    public void restoreToEntity(CategoryBudget entity) {
+     public void restoreToEntity(CategoryBudget entity) {
         Objects.requireNonNull(entity, "CategoryBudget entity must not be null");
         entity.setId(this.id);
         entity.setCategoryName(this.categoryName);

@@ -38,7 +38,6 @@ public class AccountService {
     @Transactional
     public Account createAccount(Account account) {
         Objects.requireNonNull(account, "Account must not be null");
-        // Zerujemy id, aby baza/JPA wygenerowała nowy identyfikator
         account.setId(null);
         account.setActive(true);
         return accountRepository.save(account);

@@ -59,7 +59,6 @@ public class AccountController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // Soft delete ustawia isActive na false zamiast usuwać rekord z bazy
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> softDelete(@PathVariable("id") long id) {
         return accountService.softDeleteAccount(id)

@@ -21,7 +21,6 @@ public class TransactionDto {
     private final String category;
     private final LocalDate date;
 
-    // Tworzy migawkę stanu na podstawie encji transakcji
     public static TransactionDto fromEntity(Transaction entity) {
         Objects.requireNonNull(entity, "Transaction entity must not be null");
         return TransactionDto.builder()
@@ -33,7 +32,6 @@ public class TransactionDto {
                 .build();
     }
 
-    // Przywraca zapisany stan do encji (np. przy wycofaniu zmian)
     public void restoreToEntity(Transaction entity) {
         Objects.requireNonNull(entity, "Transaction entity must not be null");
         entity.setId(this.id);

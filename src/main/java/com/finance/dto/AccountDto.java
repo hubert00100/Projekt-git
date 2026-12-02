@@ -20,7 +20,7 @@ public class AccountDto {
     private final double balance;
     private final String currency;
 
-    // Tworzy migawkę stanu na podstawie encji konta
+
     public static AccountDto fromEntity(Account entity) {
         Objects.requireNonNull(entity, "Account entity must not be null");
         return AccountDto.builder()
@@ -32,7 +32,6 @@ public class AccountDto {
                 .build();
     }
 
-    // Przywraca zapisany stan do encji (np. przy wycofaniu zmian)
     public void restoreToEntity(Account entity) {
         Objects.requireNonNull(entity, "Account entity must not be null");
         entity.setId(this.id);
